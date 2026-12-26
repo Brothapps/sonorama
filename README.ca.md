@@ -3,6 +3,8 @@
 <p align="center">El volum de cada app, per separat.</p>
 <p align="center"><a href="README.md">English</a></p>
 
+<p align="center"><a href="https://buy.stripe.com/eVq28qdPi7Mh9o56DX24000"><img src="assets/coffee.ca.svg" width="278" alt="Convida'ns a un cafè"></a></p>
+
 <p align="center"><img src="assets/menu.png" width="440" alt="Les apps com a esferes, cadascuna amb el seu volum"></p>
 
 App nativa per a la barra de menús del Mac.

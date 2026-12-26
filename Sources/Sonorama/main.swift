@@ -21,7 +21,7 @@ final class Host<V: View>: NSHostingView<V> { override func acceptsFirstMouse(fo
         let h = Host(rootView: MainView(m: model, icon: { [unowned self] in self.icon($0) }).padding(.top, 20)); h.sizingOptions = [.preferredContentSize, .minSize, .maxSize, .intrinsicContentSize]; h.safeAreaRegions = []; window.contentView = h; window.setContentSize(h.fittingSize); window.center()
         panel = Panel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
         panel.level = .popUpMenu; panel.isOpaque = false; panel.backgroundColor = .clear; panel.hasShadow = true; panel.hidesOnDeactivate = false; panel.isReleasedWhenClosed = false; panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-        let ph = Host(rootView: BarView(m: model, back: back, icon: { [unowned self] in self.icon($0) }, window: { [weak self] in self?.closePanel(); self?.showWindow() }, resized: { [weak self] in self?.place($0) })); ph.sizingOptions = [.intrinsicContentSize]; panel.contentView = ph
+        let ph = Host(rootView: BarView(m: model, back: back, icon: { [unowned self] in self.icon($0) }, window: { [weak self] in self?.closePanel(); self?.showWindow() }, close: { [weak self] in self?.closePanel() }, resized: { [weak self] in self?.place($0) })); ph.sizingOptions = [.intrinsicContentSize]; panel.contentView = ph
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength); item.button?.image = Self.icon(); item.button?.toolTip = "Sonorama"; item.button?.setAccessibilityLabel("Sonorama"); item.button?.target = self; item.button?.action = #selector(togglePanel); item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
         menu()
         if quiet { window.level = under; window.collectionBehavior = [.stationary, .ignoresCycle]; window.orderBack(nil); if args.contains("--bench") { Task { await Bench.run(self, args[1]) } } else { tests = SelfTest(self, args); tests?.run() } } else { showWindow() }
@@ -60,17 +60,18 @@ final class Host<V: View>: NSHostingView<V> { override func acceptsFirstMouse(fo
     private func menu() {
         let main = NSMenu(); func add(_ t: String, _ it: [NSMenuItem]) { let i = NSMenuItem(), s = NSMenu(title: t); it.forEach(s.addItem); i.submenu = s; main.addItem(i) }
         func mk(_ t: String, _ a: Selector, _ k: String, _ mine: Bool = false) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: k); if mine { i.target = self }; return i }
-        add("Sonorama", [mk("Quant a Sonorama", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""), .separator(), mk("Amaga Sonorama", #selector(NSApplication.hide(_:)), "h"), mk("Surt de Sonorama", #selector(NSApplication.terminate(_:)), "q")])
+        add("Sonorama", [Links.shared.aboutItem, .separator(), mk("Amaga Sonorama", #selector(NSApplication.hide(_:)), "h"), mk("Surt de Sonorama", #selector(NSApplication.terminate(_:)), "q")])
         add("So", [mk("Torna-ho tot al 100 %", #selector(reset), "0", true)])
-        add("Finestra", [mk("Tanca", #selector(NSWindow.performClose(_:)), "w"), mk("Minimitza", #selector(NSWindow.performMiniaturize(_:)), "m")]); NSApp.mainMenu = main
+        add("Finestra", [mk("Tanca", #selector(NSWindow.performClose(_:)), "w"), mk("Minimitza", #selector(NSWindow.performMiniaturize(_:)), "m")]); add("Ajuda", Links.shared.items); NSApp.mainMenu = main
     }
 }
 
 struct BarView: View {
-    @ObservedObject var m: Model; let back: Color, icon: (Voice) -> NSImage?, window: () -> Void, resized: (CGSize) -> Void
+    @ObservedObject var m: Model; let back: Color, icon: (Voice) -> NSImage?, window: () -> Void, close: () -> Void, resized: (CGSize) -> Void
     var body: some View {
         VStack(spacing: 0) {
             MainView(m: m, prefix: "bar-", icon: icon)
+            LinksRow(done: close).padding(.horizontal, 18).padding(.bottom, 10)
             HStack { Button("Obre la finestra", action: window).spot("bar-window"); Spacer(); Button("Surt de Sonorama") { NSApp.terminate(nil) } }.buttonStyle(.plain).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.75)).padding(.horizontal, 18).padding(.bottom, 14)
         }.background(back, in: RoundedRectangle(cornerRadius: 16, style: .continuous)).overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.white.opacity(0.14)).allowsHitTesting(false)).onGeometryChange(for: CGSize.self) { $0.size } action: { resized($0) }
     }

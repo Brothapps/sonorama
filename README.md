@@ -3,6 +3,8 @@
 <p align="center">The volume of each app, separately.</p>
 <p align="center"><a href="README.ca.md">Català</a></p>
 
+<p align="center"><a href="https://buy.stripe.com/eVq28qdPi7Mh9o56DX24000"><img src="assets/coffee.svg" width="236" alt="Buy us a coffee"></a></p>
+
 <p align="center"><img src="assets/menu.png" width="440" alt="Apps as spheres, each with its own volume"></p>
 
 A native app for the Mac menu bar. The interface is currently in Catalan only; translations are welcome.
