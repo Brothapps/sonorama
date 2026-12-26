@@ -1,0 +1,58 @@
+<p align="center"><img src="assets/icon.png" width="160" alt="Sonorama"></p>
+<h1 align="center">Sonorama</h1>
+<p align="center">The volume of each app, separately.</p>
+<p align="center"><a href="README.ca.md">Català</a></p>
+
+<p align="center"><img src="assets/menu.png" width="440" alt="Apps as spheres, each with its own volume"></p>
+
+A native app for the Mac menu bar. The interface is currently in Catalan only; translations are welcome.
+
+## How it works
+
+- Every app that is playing sound is a sphere: the louder, the bigger and redder.
+- **Drag it** up or down to change its volume. **Click it** to mute it.
+- Sonorama remembers the volume of each app.
+- **Back to 100 %** ("Torna-ho tot al 100 %") leaves everything as if nothing had happened.
+
+## Why it asks for permission
+
+The first time you change a volume, macOS asks for permission to record system audio. Sonorama needs it to hear the app and play it again at the volume you want.
+
+- It does not save or send any audio, and it makes no network connections.
+- Apps you have not touched do not go through Sonorama.
+- When you quit, everything sounds as it did before.
+
+## Install
+
+There is no download yet: you build it yourself. It takes one command. It needs macOS 14.4 or later and the Swift tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/Brothapps/sonorama.git
+cd sonorama
+./build.sh          # creates dist/Sonorama.app
+```
+
+Then drag `dist/Sonorama.app` to Applications.
+
+## Development
+
+```bash
+A=dist/Sonorama.app/Contents/MacOS/Sonorama
+$A --selftest /tmp   # pretend apps, touches no sound
+$A --list            # what it sees right now
+```
+
+## Related apps
+
+- [Panorama](https://github.com/Brothapps/panorama): your disk as a world you can fly over
+- [Cosmorama](https://github.com/Brothapps/cosmorama): frees what development tools leave behind
+- [Diorama](https://github.com/Brothapps/diorama): a tidy Desktop in one click
+- [Botview](https://github.com/Brothapps/botview): what your coding agents are doing
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+## License
+
+[MIT](LICENSE)

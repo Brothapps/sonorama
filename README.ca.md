@@ -1,0 +1,58 @@
+<p align="center"><img src="assets/icon.png" width="160" alt="Sonorama"></p>
+<h1 align="center">Sonorama</h1>
+<p align="center">El volum de cada app, per separat.</p>
+<p align="center"><a href="README.md">English</a></p>
+
+<p align="center"><img src="assets/menu.png" width="440" alt="Les apps com a esferes, cadascuna amb el seu volum"></p>
+
+App nativa per a la barra de menús del Mac.
+
+## Com funciona
+
+- Cada app que sona és una esfera: com més forta, més grossa i més vermella.
+- **Arrossega-la** amunt o avall per canviar-ne el volum. **Clica-la** per silenciar-la.
+- Sonorama recorda el volum de cada app.
+- **Torna-ho tot al 100 %** ho deixa com si res.
+
+## Per què demana permís
+
+La primera vegada que canviïs un volum, macOS demanarà permís per gravar l'àudio del sistema. Cal per sentir l'app i tornar-la a emetre al volum que vols.
+
+- No desa ni envia cap so, i no es connecta a internet.
+- Les apps que no toques no passen per Sonorama.
+- En sortir, tot torna a sonar com abans.
+
+## Instal·lar
+
+Encara no hi ha cap descàrrega: te la compiles tu, amb una sola ordre. Cal macOS 14.4 o posterior i les eines de Swift (`xcode-select --install`).
+
+```bash
+git clone https://github.com/Brothapps/sonorama.git
+cd sonorama
+./build.sh          # crea dist/Sonorama.app
+```
+
+Després, arrossega `dist/Sonorama.app` a Aplicacions.
+
+## Desenvolupament
+
+```bash
+A=dist/Sonorama.app/Contents/MacOS/Sonorama
+$A --selftest /tmp   # apps de mentida, no toca cap so
+$A --list            # què veu ara mateix
+```
+
+## Altres apps de la família
+
+- [Panorama](https://github.com/Brothapps/panorama): el teu disc com un món que pots sobrevolar
+- [Cosmorama](https://github.com/Brothapps/cosmorama): allibera el que deixen les eines de desenvolupament
+- [Diorama](https://github.com/Brothapps/diorama): l'Escriptori net amb un clic
+- [Botview](https://github.com/Brothapps/botview): què fan els teus agents de programació
+
+## Col·laborar
+
+S'accepten incidències i pull requests.
+
+## Llicència
+
+[MIT](LICENSE)
