@@ -60,9 +60,9 @@ final class Host<V: View>: NSHostingView<V> { override func acceptsFirstMouse(fo
     private func menu() {
         let main = NSMenu(); func add(_ t: String, _ it: [NSMenuItem]) { let i = NSMenuItem(), s = NSMenu(title: t); it.forEach(s.addItem); i.submenu = s; main.addItem(i) }
         func mk(_ t: String, _ a: Selector, _ k: String, _ mine: Bool = false) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: k); if mine { i.target = self }; return i }
-        add("Sonorama", [Links.shared.aboutItem, .separator(), mk("Amaga Sonorama", #selector(NSApplication.hide(_:)), "h"), mk("Surt de Sonorama", #selector(NSApplication.terminate(_:)), "q")])
-        add("So", [mk("Torna-ho tot al 100 %", #selector(reset), "0", true)])
-        add("Finestra", [mk("Tanca", #selector(NSWindow.performClose(_:)), "w"), mk("Minimitza", #selector(NSWindow.performMiniaturize(_:)), "m")]); add("Ajuda", Links.shared.items); NSApp.mainMenu = main
+        add("Sonorama", [Links.shared.aboutItem, .separator(), mk(L("Amaga Sonorama"), #selector(NSApplication.hide(_:)), "h"), mk(L("Surt de Sonorama"), #selector(NSApplication.terminate(_:)), "q")])
+        add(L("So"), [mk(L("Torna-ho tot al 100 %"), #selector(reset), "0", true)])
+        add(L("Finestra"), [mk(L("Tanca"), #selector(NSWindow.performClose(_:)), "w"), mk(L("Minimitza"), #selector(NSWindow.performMiniaturize(_:)), "m")]); add(L("Ajuda"), Links.shared.items); NSApp.mainMenu = main
     }
 }
 

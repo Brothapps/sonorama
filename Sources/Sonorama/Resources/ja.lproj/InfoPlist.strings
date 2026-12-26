@@ -1,0 +1,1 @@
+NSAudioCaptureUsageDescription = "アプリの音量を変えるために、その音を受け取ります。録音も送信もしません。";

@@ -20,7 +20,7 @@ struct MainView: View {
             if m.refused { permission.padding(.top, 14) }
             Divider().padding(.top, 16).padding(.bottom, 14)
             VStack(alignment: .leading, spacing: 9) {
-                HStack { Text("Tot el Mac").font(.system(size: 13, weight: .semibold)); Text(m.output).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1); Spacer(); if m.hasMaster { Text("\(Int((m.master * 100).rounded())) %").font(.system(size: 13, weight: .semibold).monospacedDigit()) } }
+                HStack { Text("Tot el Mac").font(.system(size: 13, weight: .semibold)); Text(m.output).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1); Spacer(); if m.hasMaster { Text(percent(m.master)).font(.system(size: 13, weight: .semibold).monospacedDigit()) } }
                 if m.hasMaster { Bar(value: m.master) { m.setMaster($0) }.spot(prefix + "master") } else { Text("Aquesta sortida es regula des del mateix aparell.").font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)) }
             }
             if m.touched { Button { withAnimation(.spring(duration: 0.35)) { m.reset() } } label: { HStack(spacing: 7) { Image(systemName: "arrow.counterclockwise"); Text("Torna-ho tot al 100 %") }.font(.system(size: 13.5, weight: .semibold)).frame(maxWidth: .infinity).frame(height: 38).background(.white.opacity(0.13), in: RoundedRectangle(cornerRadius: 11, style: .continuous)).contentShape(Rectangle()) }.buttonStyle(.plain).padding(.top, 14).spot(prefix + "reset") }
@@ -54,13 +54,13 @@ struct Orb: View {
                 if v <= 0.004 { Image(systemName: "speaker.slash.fill").font(.system(size: 13, weight: .bold)).padding(6).background(Color(white: 0.12), in: Circle()).offset(x: 20, y: 20) }
             }.frame(height: 104)
             Text(r.voice.name).font(.system(size: 12.5, weight: .medium)).lineLimit(1).truncationMode(.tail)
-            Text(v > 0.004 ? "\(Int((v * 100).rounded())) %" : "Silenci").font(.system(size: 14, weight: .semibold).monospacedDigit()).foregroundStyle(v > 0.004 ? AnyShapeStyle(c.mix(.white, 0.25)) : AnyShapeStyle(.white.opacity(0.6)))
+            Text(v > 0.004 ? percent(v) : L("Silenci")).font(.system(size: 14, weight: .semibold).monospacedDigit()).foregroundStyle(v > 0.004 ? AnyShapeStyle(c.mix(.white, 0.25)) : AnyShapeStyle(.white.opacity(0.6)))
         }.padding(.vertical, 4).frame(maxWidth: .infinity).contentShape(Rectangle()).onHover { hover = $0 }
             .gesture(DragGesture(minimumDistance: 0).onChanged { g in
                 if from == nil { from = r.heard; moved = false }; let dy = Double(-g.translation.height); if abs(dy) > 3 { moved = true }
                 if moved { m.set(r.id, (from ?? 1) + dy / 130) }
             }.onEnded { _ in if !moved { withAnimation(.spring(duration: 0.3)) { m.mute(r.id) } }; from = nil })
-            .accessibilityElement().accessibilityLabel(r.voice.name).accessibilityValue(v > 0.004 ? "\(Int(v * 100)) %" : "Silenci").accessibilityAdjustableAction { m.set(r.id, r.heard + ($0 == .increment ? 0.1 : -0.1)) }.accessibilityAction { m.mute(r.id) }
+            .accessibilityElement().accessibilityLabel(r.voice.name).accessibilityValue(v > 0.004 ? percent(v) : L("Silenci")).accessibilityAdjustableAction { m.set(r.id, r.heard + ($0 == .increment ? 0.1 : -0.1)) }.accessibilityAction { m.mute(r.id) }
     }
 }
 extension Color { func mix(_ o: NSColor, _ t: CGFloat) -> Color { Color(nsColor: NSColor(self).usingColorSpace(.sRGB)?.blended(withFraction: t, of: o) ?? NSColor(self)) } }
@@ -74,6 +74,6 @@ struct Bar: View {
                 LinearGradient(colors: Heat.all, startPoint: .leading, endPoint: .trailing).frame(height: 10).mask(alignment: .leading) { Capsule().frame(width: max(10, x)) }
                 Circle().fill(.white).shadow(color: .black.opacity(0.4), radius: 2, y: 1).frame(width: k, height: k).offset(x: x - k / 2)
             }.frame(height: g.size.height).contentShape(Rectangle()).gesture(DragGesture(minimumDistance: 0).onChanged { set(min(1, max(0, ($0.location.x - k / 2) / (w - k)))) })
-        }.frame(height: 24).accessibilityElement().accessibilityLabel("Volum de tot el Mac").accessibilityValue("\(Int(value * 100)) %").accessibilityAdjustableAction { set(value + ($0 == .increment ? 0.06 : -0.06)) }
+        }.frame(height: 24).accessibilityElement().accessibilityLabel("Volum de tot el Mac").accessibilityValue(percent(value)).accessibilityAdjustableAction { set(value + ($0 == .increment ? 0.06 : -0.06)) }
     }
 }

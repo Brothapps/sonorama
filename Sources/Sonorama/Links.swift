@@ -9,16 +9,16 @@ import SwiftUI
     @objc func about() {
         let p = NSMutableParagraphStyle(); p.alignment = .center; p.lineSpacing = 4
         let base: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12), .foregroundColor: NSColor.labelColor, .paragraphStyle: p]
-        let s = NSMutableAttributedString(string: "Codi obert, fet per Brothapps S.L.\n", attributes: base)
+        let s = NSMutableAttributedString(string: L("Codi obert, fet per Brothapps S.L.") + "\n", attributes: base)
         func link(_ t: String, _ u: URL) { s.append(NSAttributedString(string: t, attributes: base.merging([.link: u]) { $1 })) }
-        link("Codi a GitHub", Self.code); if let c = Self.coffee { s.append(NSAttributedString(string: "\n", attributes: base)); link("Convida'ns a un cafè", c) }
+        link(L("Codi a GitHub"), Self.code); if let c = Self.coffee { s.append(NSAttributedString(string: "\n", attributes: base)); link(L("Convida'ns a un cafè"), c) }
         NSApp.activate(); NSApp.orderFrontStandardAboutPanel(options: [.credits: s])
     }
     @objc func openCode() { NSWorkspace.shared.open(Self.code) }
     @objc func openCoffee() { if let c = Self.coffee { NSWorkspace.shared.open(c) } }
     func item(_ t: String, _ a: Selector) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: ""); i.target = self; return i }
-    var aboutItem: NSMenuItem { item("Quant a Sonorama", #selector(about)) }
-    var items: [NSMenuItem] { [item("Codi a GitHub", #selector(openCode))] + (Self.coffee == nil ? [] : [item("Convida'ns a un cafè", #selector(openCoffee))]) }
+    var aboutItem: NSMenuItem { item(L("Quant a Sonorama"), #selector(about)) }
+    var items: [NSMenuItem] { [item(L("Codi a GitHub"), #selector(openCode))] + (Self.coffee == nil ? [] : [item(L("Convida'ns a un cafè"), #selector(openCoffee))]) }
 }
 
 /// The same links at the foot of the menu bar panel.

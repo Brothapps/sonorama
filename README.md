@@ -7,7 +7,7 @@
 
 <p align="center"><img src="assets/menu.png" width="440" alt="Apps as spheres, each with its own volume"></p>
 
-A native app for the Mac menu bar. The interface is currently in Catalan only; translations are welcome.
+A native app for the Mac menu bar. In Catalan, Spanish, English, French, German and Japanese: it follows the language of your Mac.
 
 ## How it works
 
@@ -43,6 +43,8 @@ A=dist/Sonorama.app/Contents/MacOS/Sonorama
 $A --selftest /tmp   # pretend apps, touches no sound
 $A --list            # what it sees right now
 ```
+
+The texts live in `Sources/*/Resources/<language>.lproj`. `python3 tools/strings.py` checks that no translation is missing.
 
 ## Related apps
 

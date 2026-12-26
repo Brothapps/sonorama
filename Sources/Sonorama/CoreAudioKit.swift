@@ -115,7 +115,7 @@ final class Tap: @unchecked Sendable {
             var a = CA.at(s); AudioObjectAddPropertyListenerBlock(CA.system, &a, .main) { [weak self] _, _ in MainActor.assumeIsolated { if s == kAudioHardwarePropertyDefaultOutputDevice { self?.taps.removeAll(); self?.tend() }; self?.onChange?() } }
         }
     }
-    var outputName: String { CA.output.flatMap { CA.text($0, kAudioObjectPropertyName) } ?? "Sortida" }
+    var outputName: String { CA.output.flatMap { CA.text($0, kAudioObjectPropertyName) } ?? L("Sortida") }
     var master: Float? { get { CA.masterVolume } set { CA.masterVolume = newValue } }
 
     func voices() -> [Voice] {
