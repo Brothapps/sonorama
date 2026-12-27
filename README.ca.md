@@ -26,7 +26,11 @@ La primera vegada que canviïs un volum, macOS demanarà permís per gravar l'à
 
 ## Instal·lar
 
-Encara no hi ha cap descàrrega: te la compiles tu, amb una sola ordre. Cal macOS 14.4 o posterior i les eines de Swift (`xcode-select --install`).
+**[Descarrega Sonorama](https://github.com/Brothapps/sonorama/releases/latest/download/Sonorama.dmg)**, obre el fitxer i arrossega Sonorama a Aplicacions. Cal macOS 14.4 o posterior, i va tant amb Apple Silicon com amb Intel. Està signada i revisada per Apple.
+
+### Compila-la tu
+
+Es fa amb una sola ordre. Cal macOS 14.4 o posterior i les eines de Swift (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/Brothapps/sonorama.git

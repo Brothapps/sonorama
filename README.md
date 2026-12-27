@@ -26,7 +26,11 @@ The first time you change a volume, macOS asks for permission to record system a
 
 ## Install
 
-There is no download yet: you build it yourself. It takes one command. It needs macOS 14.4 or later and the Swift tools (`xcode-select --install`).
+**[Download Sonorama](https://github.com/Brothapps/sonorama/releases/latest/download/Sonorama.dmg)**, open the file and drag Sonorama to Applications. It needs macOS 14.4 or later and works on Apple Silicon and Intel Macs. It is signed and checked by Apple.
+
+### Build it yourself
+
+It takes one command. It needs macOS 14.4 or later and the Swift tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/Brothapps/sonorama.git
