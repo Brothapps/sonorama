@@ -3,6 +3,8 @@
 "Aquesta sortida es regula des del mateix aparell." = "この出力の音量は機器側で調整します。";
 "Ara no sona res" = "今は何も鳴っていません";
 "Arrossega amunt o avall. Clica per silenciar." = "上下にドラッグで調整、クリックで消音。";
+"Avisa'm de versions noves" = "新しいバージョンを知らせる";
+"Baixa la versió %@" = "バージョン%@をダウンロード";
 "Cal tornar a obrir l'app per canviar l'idioma." = "言語を変更するには、アプリを開き直す必要があります。";
 "Codi a GitHub" = "GitHubのコード";
 "Codi obert, fet per Brothapps S.L." = "オープンソース、制作: Brothapps S.L.";
@@ -23,6 +25,7 @@
 "Sortida" = "出力";
 "Surt de Sonorama" = "Sonoramaを終了";
 "Tanca" = "閉じる";
+"Tens l'última versió" = "最新バージョンです";
 "Torna-ho tot al 100 %" = "すべて100%に戻す";
 "Torna-la a obrir" = "開き直す";
 "Tot el Mac" = "Mac全体";

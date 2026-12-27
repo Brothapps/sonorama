@@ -17,6 +17,7 @@ final class Host<V: View>: NSHostingView<V> { override func acceptsFirstMouse(fo
     func applicationDidFinishLaunching(_ n: Notification) {
         if quiet && args.contains("--bench") { model = Model(SystemSound(), store: UserDefaults(suiteName: "app.panorama.sonorama.bench")!) } else if quiet { fake = FakeSound(); model = Model(fake!, store: UserDefaults(suiteName: "app.panorama.sonorama.selftest")!) } else { model = Model(SystemSound(), store: .standard) }
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 440, height: 560), styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView], backing: .buffered, defer: false)
+        Updates.shared.start(window)
         window.title = "Sonorama"; window.titlebarAppearsTransparent = true; window.titleVisibility = .hidden; window.isReleasedWhenClosed = false; window.isMovableByWindowBackground = true; window.backgroundColor = NSColor(back); window.delegate = self
         let h = Host(rootView: MainView(m: model, icon: { [unowned self] in self.icon($0) }).padding(.top, 20)); h.sizingOptions = [.preferredContentSize, .minSize, .maxSize, .intrinsicContentSize]; h.safeAreaRegions = []; window.contentView = h; window.setContentSize(h.fittingSize); window.center()
         panel = Panel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
@@ -60,7 +61,7 @@ final class Host<V: View>: NSHostingView<V> { override func acceptsFirstMouse(fo
     private func menu() {
         let main = NSMenu(); func add(_ t: String, _ it: [NSMenuItem]) { let i = NSMenuItem(), s = NSMenu(title: t); it.forEach(s.addItem); i.submenu = s; main.addItem(i) }
         func mk(_ t: String, _ a: Selector, _ k: String, _ mine: Bool = false) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: k); if mine { i.target = self }; return i }
-        add("Sonorama", [Links.shared.aboutItem, .separator(), mk(L("Amaga Sonorama"), #selector(NSApplication.hide(_:)), "h"), mk(L("Surt de Sonorama"), #selector(NSApplication.terminate(_:)), "q")])
+        add("Sonorama", [Links.shared.aboutItem] + Updates.shared.items + [.separator(), mk(L("Amaga Sonorama"), #selector(NSApplication.hide(_:)), "h"), mk(L("Surt de Sonorama"), #selector(NSApplication.terminate(_:)), "q")])
         add(L("So"), [mk(L("Torna-ho tot al 100 %"), #selector(reset), "0", true)])
         add(L("Idioma"), LanguageMenu.shared.items); add(L("Finestra"), [mk(L("Tanca"), #selector(NSWindow.performClose(_:)), "w"), mk(L("Minimitza"), #selector(NSWindow.performMiniaturize(_:)), "m")]); add(L("Ajuda"), Links.shared.items); NSApp.mainMenu = main
     }

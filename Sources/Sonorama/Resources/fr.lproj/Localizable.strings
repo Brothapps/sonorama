@@ -3,6 +3,8 @@
 "Aquesta sortida es regula des del mateix aparell." = "Cette sortie se règle sur l'appareil lui-même.";
 "Ara no sona res" = "Aucun son en ce moment";
 "Arrossega amunt o avall. Clica per silenciar." = "Glissez vers le haut ou le bas. Cliquez pour couper le son.";
+"Avisa'm de versions noves" = "Me prévenir des nouvelles versions";
+"Baixa la versió %@" = "Télécharger la version %@";
 "Cal tornar a obrir l'app per canviar l'idioma." = "L'app doit être rouverte pour changer de langue.";
 "Codi a GitHub" = "Code sur GitHub";
 "Codi obert, fet per Brothapps S.L." = "Open source, créé par Brothapps S.L.";
@@ -23,6 +25,7 @@
 "Sortida" = "Sortie";
 "Surt de Sonorama" = "Quitter Sonorama";
 "Tanca" = "Fermer";
+"Tens l'última versió" = "Tu as la dernière version";
 "Torna-ho tot al 100 %" = "Tout remettre à 100 %";
 "Torna-la a obrir" = "Rouvrir";
 "Tot el Mac" = "Tout le Mac";

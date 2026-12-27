@@ -2,9 +2,10 @@ import AppKit
 
 /// Pretend apps, so the interface can be tested without touching anybody's sound.
 @MainActor final class FakeSound: Sound {
-    var list: [Voice] = [], gains: [String: Float] = [:], master: Float? = 0.62, outputName = "Altaveus de prova", onChange: (() -> Void)?, refused = false, stopped = false
+    static let english = Bundle.main.preferredLocalizations.first == "en", music = english ? "Music" : "Música"
+    var list: [Voice] = [], gains: [String: Float] = [:], master: Float? = 0.62, outputName = FakeSound.english ? "Test speakers" : "Altaveus de prova", onChange: (() -> Void)?, refused = false, stopped = false
     func voices() -> [Voice] { list }; func set(_ v: Voice, gain: Float) { gains[v.id] = gain }; func stop() { stopped = true }
-    func icon(_ v: Voice) -> NSImage? { let p = ["Música": "/System/Applications/Music.app", "Safari": "/Applications/Safari.app", "FaceTime": "/System/Applications/FaceTime.app", "TV": "/System/Applications/TV.app", "Podcasts": "/System/Applications/Podcasts.app"][v.name]; return p.map { NSWorkspace.shared.icon(forFile: $0) } }
+    func icon(_ v: Voice) -> NSImage? { let p = [FakeSound.music: "/System/Applications/Music.app", "Safari": "/Applications/Safari.app", "FaceTime": "/System/Applications/FaceTime.app", "TV": "/System/Applications/TV.app", "Podcasts": "/System/Applications/Podcasts.app"][v.name]; return p.map { NSWorkspace.shared.icon(forFile: $0) } }
 }
 /// `Sonorama --selftest <folder for pictures>`
 @MainActor final class SelfTest {
@@ -29,12 +30,13 @@ import AppKit
         var o = [Float](repeating: 0, count: n); g = 1; _ = Mix.run(x, 2, &o, 1, -1, n, &g, 1); check(abs(o[600] - (x[1200] + x[1201]) / 2) < 1e-6, "mono output gets both ears")
     }
     func run() { Task { @MainActor in
+        check(Updates.newer("1.0.10", than: "1.0.9") && !Updates.newer("1.0.2", than: "1.0.2") && !Updates.newer("1.0.1", than: "1.0.2") && !Updates.newer("x", than: "1"), "only a higher number is a new version")
         do { let d = "app.panorama.selftest.language"; LanguageMenu.choose("ja", d); let ja = LanguageMenu.chosen(d); LanguageMenu.choose(nil, d); check(ja == "ja" && LanguageMenu.chosen(d) == nil, "the chosen language is kept, and forgotten when asked") }
         let m = d.model!, w = d.window!, f = d.fake!
         let watch = NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in print("FAIL took the focus") }; defer { _ = watch }
         mixTests(); UserDefaults.standard.removePersistentDomain(forName: "app.panorama.sonorama.selftest"); await wait(0.8); snap(w, "0-res"); check(m.rows.isEmpty, "nothing sounds, nothing shown")
-        f.list = ["Música", "Safari", "FaceTime", "TV"].enumerated().map { Voice(id: "t." + $1, name: $1, pid: 1, objects: [AudioObjectIDX($0)], playing: $0 != 3) }; f.onChange?(); await wait(0.6)
-        check(m.rows.map(\.voice.name) == ["Música", "Safari", "FaceTime"], "apps that sound show up; silent ones do not"); check(f.gains.values.allSatisfy { $0 == 1 }, "nobody's volume is touched before asking"); snap(w, "1-sona")
+        f.list = [FakeSound.music, "Safari", "FaceTime", "TV"].enumerated().map { Voice(id: "t." + $1, name: $1, pid: 1, objects: [AudioObjectIDX($0)], playing: $0 != 3) }; f.onChange?(); await wait(0.6)
+        check(m.rows.map(\.voice.name) == [FakeSound.music, "Safari", "FaceTime"], "apps that sound show up; silent ones do not"); check(f.gains.values.allSatisfy { $0 == 1 }, "nobody's volume is touched before asking"); snap(w, "1-sona")
         await mouse("t.Safari", w, up: -65); let a = m.rows[1].level; check(abs(a - 0.5) < 0.03 && abs(f.gains["t.Safari"]! - Mix.gain(a)) < 1e-4, "drag down lowers (\(Int(a * 100)) %)")
         await mouse("t.Safari", w, up: 26); check(m.rows[1].level > a + 0.15, "drag up raises"); await mouse("t.Música", w, up: -400); check(m.rows[0].level == 0 && f.gains["t.Música"] == 0, "it stops at zero")
         await mouse("t.FaceTime", w); check(m.rows[2].muted && f.gains["t.FaceTime"] == 0, "a click mutes"); snap(w, "2-canviat"); await mouse("t.FaceTime", w); check(!m.rows[2].muted && f.gains["t.FaceTime"] == 1, "another click brings it back")

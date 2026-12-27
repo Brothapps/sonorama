@@ -5,7 +5,7 @@
 
 <p align="center"><a href="https://buy.stripe.com/eVq28qdPi7Mh9o56DX24000"><img src="assets/coffee.ca.svg" width="278" alt="Convida'ns a un cafè"></a></p>
 
-<p align="center"><img src="assets/menu.png" width="440" alt="Les apps com a esferes, cadascuna amb el seu volum"></p>
+<p align="center"><img src="assets/ca/menu.png" width="440" alt="Les apps com a esferes, cadascuna amb el seu volum"></p>
 
 App nativa per a la barra de menús del Mac. En català, castellà, anglès, francès, alemany i japonès: segueix l'idioma del Mac. Al menú Idioma de l'app en pots triar un altre.
 
@@ -20,7 +20,7 @@ App nativa per a la barra de menús del Mac. En català, castellà, anglès, fra
 
 La primera vegada que canviïs un volum, macOS demanarà permís per gravar l'àudio del sistema. Cal per sentir l'app i tornar-la a emetre al volum que vols.
 
-- No desa ni envia cap so, i no es connecta a internet.
+- No desa ni envia cap so, i l'única connexió que fa és aquesta: un cop al dia pregunta a GitHub si hi ha una versió nova, sense enviar res sobre tu, i ho pots desactivar al menú de l'app.
 - Les apps que no toques no passen per Sonorama.
 - En sortir, tot torna a sonar com abans.
 

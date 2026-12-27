@@ -24,8 +24,12 @@ import SwiftUI
 /// The same links at the foot of the menu bar panel.
 struct LinksRow: View {
     let done: () -> Void
+    @ObservedObject private var updates = Updates.shared
     var body: some View {
+        VStack(spacing: 9) {
+        if let v = updates.version { Button { done(); updates.download() } label: { Label("Baixa la versió \(v)", systemImage: "arrow.down.circle.fill").fontWeight(.semibold).foregroundStyle(.green).frame(maxWidth: .infinity) }.spot("bar-update") }
         HStack { Button("Codi a GitHub") { done(); Links.shared.openCode() }; Spacer(); Button { LanguageMenu.shared.popUp(); done() } label: { Label("Idioma", systemImage: "globe") }.spot("bar-language"); Spacer(); if Links.coffee != nil { Button { done(); Links.shared.openCoffee() } label: { Label("Convida'ns a un cafè", systemImage: "cup.and.saucer.fill") } } }
+        }
             .buttonStyle(.plain).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.75))
     }
 }
