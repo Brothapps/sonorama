@@ -6,7 +6,8 @@ let args = Array(CommandLine.arguments.dropFirst())
 let quiet = Model.testing
 let under = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
 
-final class Panel: NSPanel { override var canBecomeKey: Bool { true }; override func cancelOperation(_ s: Any?) { (NSApp.delegate as? AppDelegate)?.closePanel() } }
+/// The self-tests click on it, and a click would take the keyboard from the app somebody is typing in.
+final class Panel: NSPanel { override var canBecomeKey: Bool { !quiet }; override func cancelOperation(_ s: Any?) { (NSApp.delegate as? AppDelegate)?.closePanel() } }
 final class Host<V: View>: NSHostingView<V> { override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true } }
 
 @MainActor final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {

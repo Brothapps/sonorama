@@ -34,6 +34,8 @@ import AppKit
         do { let d = "app.panorama.selftest.language"; LanguageMenu.choose("ja", d); let ja = LanguageMenu.chosen(d); LanguageMenu.choose(nil, d); check(ja == "ja" && LanguageMenu.chosen(d) == nil, "the chosen language is kept, and forgotten when asked") }
         let m = d.model!, w = d.window!, f = d.fake!
         let watch = NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in print("FAIL took the focus") }; defer { _ = watch }
+        // A panel can take the keyboard without its app ever becoming active
+        let keys = NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { _ in print("FAIL took the keyboard") }; defer { _ = keys }
         mixTests(); UserDefaults.standard.removePersistentDomain(forName: "app.panorama.sonorama.selftest"); await wait(0.8); snap(w, "0-res"); check(m.rows.isEmpty, "nothing sounds, nothing shown")
         f.list = [FakeSound.music, "Safari", "FaceTime", "TV"].enumerated().map { Voice(id: "t." + $1, name: $1, pid: 1, objects: [AudioObjectIDX($0)], playing: $0 != 3) }; f.onChange?(); await wait(0.6)
         check(m.rows.map(\.voice.name) == [FakeSound.music, "Safari", "FaceTime"], "apps that sound show up; silent ones do not"); check(f.gains.values.allSatisfy { $0 == 1 }, "nobody's volume is touched before asking"); snap(w, "1-sona")
