@@ -7,7 +7,7 @@
 
 <p align="center"><img src="assets/menu.png" width="440" alt="Apps as spheres, each with its own volume"></p>
 
-A native app for the Mac menu bar. In Catalan, Spanish, English, French, German and Japanese: it follows the language of your Mac.
+A native app for the Mac menu bar. In Catalan, Spanish, English, French, German and Japanese: it follows the language of your Mac. You can pick another one in the app's Language menu.
 
 ## How it works
 

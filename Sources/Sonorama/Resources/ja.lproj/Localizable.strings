@@ -3,12 +3,16 @@
 "Aquesta sortida es regula des del mateix aparell." = "この出力の音量は機器側で調整します。";
 "Ara no sona res" = "今は何も鳴っていません";
 "Arrossega amunt o avall. Clica per silenciar." = "上下にドラッグで調整、クリックで消音。";
+"Cal tornar a obrir l'app per canviar l'idioma." = "言語を変更するには、アプリを開き直す必要があります。";
 "Codi a GitHub" = "GitHubのコード";
 "Codi obert, fet per Brothapps S.L." = "オープンソース、制作: Brothapps S.L.";
 "Convida'ns a un cafè" = "コーヒーをおごる";
+"El del Mac" = "Macと同じ";
 "Falta el permís d'àudio" = "オーディオの許可が必要です";
 "Finestra" = "ウインドウ";
+"Idioma" = "言語";
 "Minimitza" = "しまう";
+"Més tard" = "あとで";
 "Obre Configuració" = "設定を開く";
 "Obre la finestra" = "ウインドウを開く";
 "Per canviar el volum d'una app, Sonorama l'ha de sentir. No grava ni envia res. Activa'l a Privadesa i seguretat › Gravació de pantalla i àudio del sistema." = "アプリの音量を変えるには、Sonoramaがその音を受け取る必要があります。録音も送信もしません。プライバシーとセキュリティ › 画面収録とシステムオーディオ録音でオンにしてください。";
@@ -20,5 +24,6 @@
 "Surt de Sonorama" = "Sonoramaを終了";
 "Tanca" = "閉じる";
 "Torna-ho tot al 100 %" = "すべて100%に戻す";
+"Torna-la a obrir" = "開き直す";
 "Tot el Mac" = "Mac全体";
 "Volum de tot el Mac" = "Mac全体の音量";

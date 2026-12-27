@@ -29,6 +29,7 @@ import AppKit
         var o = [Float](repeating: 0, count: n); g = 1; _ = Mix.run(x, 2, &o, 1, -1, n, &g, 1); check(abs(o[600] - (x[1200] + x[1201]) / 2) < 1e-6, "mono output gets both ears")
     }
     func run() { Task { @MainActor in
+        do { let d = "app.panorama.selftest.language"; LanguageMenu.choose("ja", d); let ja = LanguageMenu.chosen(d); LanguageMenu.choose(nil, d); check(ja == "ja" && LanguageMenu.chosen(d) == nil, "the chosen language is kept, and forgotten when asked") }
         let m = d.model!, w = d.window!, f = d.fake!
         let watch = NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in print("FAIL took the focus") }; defer { _ = watch }
         mixTests(); UserDefaults.standard.removePersistentDomain(forName: "app.panorama.sonorama.selftest"); await wait(0.8); snap(w, "0-res"); check(m.rows.isEmpty, "nothing sounds, nothing shown")

@@ -7,7 +7,7 @@
 
 <p align="center"><img src="assets/menu.png" width="440" alt="Les apps com a esferes, cadascuna amb el seu volum"></p>
 
-App nativa per a la barra de menús del Mac. En català, castellà, anglès, francès, alemany i japonès: segueix l'idioma del Mac.
+App nativa per a la barra de menús del Mac. En català, castellà, anglès, francès, alemany i japonès: segueix l'idioma del Mac. Al menú Idioma de l'app en pots triar un altre.
 
 ## Com funciona
 
