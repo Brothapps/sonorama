@@ -38,9 +38,9 @@ import AppKit
         f.list = [FakeSound.music, "Safari", "FaceTime", "TV"].enumerated().map { Voice(id: "t." + $1, name: $1, pid: 1, objects: [AudioObjectIDX($0)], playing: $0 != 3) }; f.onChange?(); await wait(0.6)
         check(m.rows.map(\.voice.name) == [FakeSound.music, "Safari", "FaceTime"], "apps that sound show up; silent ones do not"); check(f.gains.values.allSatisfy { $0 == 1 }, "nobody's volume is touched before asking"); snap(w, "1-sona")
         await mouse("t.Safari", w, up: -65); let a = m.rows[1].level; check(abs(a - 0.5) < 0.03 && abs(f.gains["t.Safari"]! - Mix.gain(a)) < 1e-4, "drag down lowers (\(Int(a * 100)) %)")
-        await mouse("t.Safari", w, up: 26); check(m.rows[1].level > a + 0.15, "drag up raises"); await mouse("t.Música", w, up: -400); check(m.rows[0].level == 0 && f.gains["t.Música"] == 0, "it stops at zero")
+        await mouse("t.Safari", w, up: 26); check(m.rows[1].level > a + 0.15, "drag up raises"); await mouse("t." + FakeSound.music, w, up: -400); check(m.rows[0].level == 0 && f.gains["t." + FakeSound.music] == 0, "it stops at zero")
         await mouse("t.FaceTime", w); check(m.rows[2].muted && f.gains["t.FaceTime"] == 0, "a click mutes"); snap(w, "2-canviat"); await mouse("t.FaceTime", w); check(!m.rows[2].muted && f.gains["t.FaceTime"] == 1, "another click brings it back")
-        await mouse("t.Música", w); await mouse("t.Música", w); check(m.rows[0].level == 0.5 && !m.rows[0].muted, "waking an app at zero gives half volume")
+        await mouse("t." + FakeSound.music, w); await mouse("t." + FakeSound.music, w); check(m.rows[0].level == 0.5 && !m.rows[0].muted, "waking an app at zero gives half volume")
         f.list[1].objects = [99, 100]; f.gains["t.Safari"] = nil; f.onChange?(); await wait(0.2); check(f.gains["t.Safari"] != nil, "a new helper process gets the app's volume too")
         await mouse("master", w, x: 0.25); check(abs(Double(f.master!) - 0.23) < 0.04, "whole Mac slider (\(f.master!))"); f.master = 0.8; f.onChange?(); await wait(0.2); check(abs(m.master - 0.8) < 0.01, "follows the volume keys")
         let again = Model(f, store: UserDefaults(suiteName: "app.panorama.sonorama.selftest")!); check(again.rows.first { $0.id == "t.Safari" }?.level == m.rows[1].level, "volumes are remembered"); f.onChange = { [weak m] in m?.reload() }
