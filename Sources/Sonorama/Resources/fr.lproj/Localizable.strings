@@ -6,6 +6,7 @@
 "Avisa'm de versions noves" = "Me prévenir des nouvelles versions";
 "Baixa la versió %@" = "Télécharger la version %@";
 "Cal tornar a obrir l'app per canviar l'idioma." = "L'app doit être rouverte pour changer de langue.";
+"Cancel·la" = "Annuler";
 "Codi a GitHub" = "Code sur GitHub";
 "Codi obert, fet per Brothapps S.L." = "Open source, créé par Brothapps S.L.";
 "Convida'ns a un cafè" = "Offrez-nous un café";
@@ -20,6 +21,7 @@
 "Per canviar el volum d'una app, Sonorama l'ha de sentir. No grava ni envia res. Activa'l a Privadesa i seguretat › Gravació de pantalla i àudio del sistema." = "Pour changer le volume d'une app, Sonorama doit l'entendre. Rien n'est enregistré ni envoyé. Activez-le dans Confidentialité et sécurité › Enregistrement de l'écran et de l'audio système.";
 "Quan una app soni, sortirà aquí." = "Dès qu'une app émet un son, elle apparaît ici.";
 "Quant a Sonorama" = "À propos de Sonorama";
+"Si només tanques la finestra, Sonorama continua a la barra de menús." = "Si vous fermez seulement la fenêtre, Sonorama reste dans la barre des menus.";
 "Silenci" = "Muet";
 "So" = "Son";
 "Sortida" = "Sortie";
@@ -29,4 +31,5 @@
 "Torna-ho tot al 100 %" = "Tout remettre à 100 %";
 "Torna-la a obrir" = "Rouvrir";
 "Tot el Mac" = "Tout le Mac";
+"Vols sortir de Sonorama?" = "Voulez-vous quitter Sonorama ?";
 "Volum de tot el Mac" = "Volume de tout le Mac";

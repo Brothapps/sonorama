@@ -28,8 +28,17 @@ final class Host<V: View>: NSHostingView<V> { override func acceptsFirstMouse(fo
         menu()
         if quiet { window.level = under; window.collectionBehavior = [.stationary, .ignoresCycle]; window.orderBack(nil); if args.contains("--bench") { Task { await Bench.run(self, args[1]) } } else { tests = SelfTest(self, args); tests?.run() } } else { showWindow() }
     }
-    func showWindow() { model.reload(); if quiet { window.orderBack(nil); return }; if window.isMiniaturized { window.deminiaturize(nil) }; window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true) }
+    func showWindow() { model.reload(); if quiet { window.orderBack(nil); return }; NSApp.setActivationPolicy(.regular); if window.isMiniaturized { window.deminiaturize(nil) }; window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true) }
     func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { false }
+    /// Without a window the app leaves the Dock and stays in the menu bar.
+    private func leaveDock() { DispatchQueue.main.async { [weak self] in if let w = self?.window, !w.isVisible, !w.isMiniaturized { NSApp.setActivationPolicy(.accessory) } } }
+    func windowWillClose(_ n: Notification) { leaveDock() }
+    /// ⌘Q in the window asks first. With only the menu bar icon left, it quits straight away, like the button there.
+    @objc func askQuit() {
+        guard NSApp.modalWindow == nil else { return }; guard window.isVisible || window.isMiniaturized else { NSApp.terminate(nil); return }; closePanel()
+        let a = NSAlert(); a.messageText = L("Vols sortir de Sonorama?"); a.informativeText = L("Si només tanques la finestra, Sonorama continua a la barra de menús."); a.addButton(withTitle: L("Surt de Sonorama")); a.addButton(withTitle: L("Cancel·la")); NSApp.activate()
+        if a.runModal() == .alertFirstButtonReturn { NSApp.terminate(nil) }
+    }
     func applicationShouldHandleReopen(_ s: NSApplication, hasVisibleWindows v: Bool) -> Bool { showWindow(); return true }
 
     @objc func togglePanel() {
@@ -62,7 +71,7 @@ final class Host<V: View>: NSHostingView<V> { override func acceptsFirstMouse(fo
     private func menu() {
         let main = NSMenu(); func add(_ t: String, _ it: [NSMenuItem]) { let i = NSMenuItem(), s = NSMenu(title: t); it.forEach(s.addItem); i.submenu = s; main.addItem(i) }
         func mk(_ t: String, _ a: Selector, _ k: String, _ mine: Bool = false) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: k); if mine { i.target = self }; return i }
-        add("Sonorama", [Links.shared.aboutItem] + Updates.shared.items + [.separator(), mk(L("Amaga Sonorama"), #selector(NSApplication.hide(_:)), "h"), mk(L("Surt de Sonorama"), #selector(NSApplication.terminate(_:)), "q")])
+        add("Sonorama", [Links.shared.aboutItem] + Updates.shared.items + [.separator(), mk(L("Amaga Sonorama"), #selector(NSApplication.hide(_:)), "h"), mk(L("Surt de Sonorama"), #selector(askQuit), "q", true)])
         add(L("So"), [mk(L("Torna-ho tot al 100 %"), #selector(reset), "0", true)])
         add(L("Idioma"), LanguageMenu.shared.items); add(L("Finestra"), [mk(L("Tanca"), #selector(NSWindow.performClose(_:)), "w"), mk(L("Minimitza"), #selector(NSWindow.performMiniaturize(_:)), "m")]); add(L("Ajuda"), Links.shared.items); NSApp.mainMenu = main
     }
