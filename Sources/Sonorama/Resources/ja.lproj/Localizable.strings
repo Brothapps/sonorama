@@ -6,6 +6,7 @@
 "Avisa'm de versions noves" = "新しいバージョンを知らせる";
 "Baixa la versió %@" = "バージョン%@をダウンロード";
 "Cal tornar a obrir l'app per canviar l'idioma." = "言語を変更するには、アプリを開き直す必要があります。";
+"Cancel·la" = "キャンセル";
 "Codi a GitHub" = "GitHubのコード";
 "Codi obert, fet per Brothapps S.L." = "オープンソース、制作: Brothapps S.L.";
 "Convida'ns a un cafè" = "コーヒーをおごる";
@@ -20,6 +21,7 @@
 "Per canviar el volum d'una app, Sonorama l'ha de sentir. No grava ni envia res. Activa'l a Privadesa i seguretat › Gravació de pantalla i àudio del sistema." = "アプリの音量を変えるには、Sonoramaがその音を受け取る必要があります。録音も送信もしません。プライバシーとセキュリティ › 画面収録とシステムオーディオ録音でオンにしてください。";
 "Quan una app soni, sortirà aquí." = "アプリが音を出すと、ここに表示されます。";
 "Quant a Sonorama" = "Sonoramaについて";
+"Si només tanques la finestra, Sonorama continua a la barra de menús." = "ウインドウを閉じるだけなら、Sonoramaはメニューバーに残ります。";
 "Silenci" = "消音";
 "So" = "サウンド";
 "Sortida" = "出力";
@@ -29,4 +31,5 @@
 "Torna-ho tot al 100 %" = "すべて100%に戻す";
 "Torna-la a obrir" = "開き直す";
 "Tot el Mac" = "Mac全体";
+"Vols sortir de Sonorama?" = "Sonoramaを終了しますか？";
 "Volum de tot el Mac" = "Mac全体の音量";
