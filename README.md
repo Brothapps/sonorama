@@ -20,7 +20,7 @@ A native app for the Mac menu bar. In Catalan, Spanish, English, French, German 
 
 The first time you change a volume, macOS asks for permission to record system audio. Sonorama needs it to hear the app and play it again at the volume you want.
 
-- It does not save or send any audio, and its only connection is this one: once a day it asks GitHub whether there is a new version, without sending anything about you, and you can turn that off in its menu.
+- It does not save or send any audio, and its only connection is this one: when you open it or come back to it, and every hour while it is open, it asks GitHub whether there is a new version, without sending anything about you, and you can turn that off in its menu.
 - Apps you have not touched do not go through Sonorama.
 - When you quit, everything sounds as it did before.
 

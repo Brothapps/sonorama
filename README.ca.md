@@ -20,7 +20,7 @@ App nativa per a la barra de menús del Mac. En català, castellà, anglès, fra
 
 La primera vegada que canviïs un volum, macOS demanarà permís per gravar l'àudio del sistema. Cal per sentir l'app i tornar-la a emetre al volum que vols.
 
-- No desa ni envia cap so, i l'única connexió que fa és aquesta: un cop al dia pregunta a GitHub si hi ha una versió nova, sense enviar res sobre tu, i ho pots desactivar al menú de l'app.
+- No desa ni envia cap so, i l'única connexió que fa és aquesta: quan l'obres o hi tornes, i cada hora mentre és oberta, pregunta a GitHub si hi ha una versió nova, sense enviar res sobre tu, i ho pots desactivar al menú de l'app.
 - Les apps que no toques no passen per Sonorama.
 - En sortir, tot torna a sonar com abans.
 
